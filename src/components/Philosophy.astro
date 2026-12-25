@@ -1,0 +1,48 @@
+---
+import { MapPin, ShieldCheck, Store, Users } from "@lucide/astro";
+import SectionHeading from "./SectionHeading.astro";
+
+const values = [
+  {
+    icon: MapPin,
+    title: "Let's Go!",
+    text: "There are so many vacation options. We are here to help! At All Things Travel we will be with you every step of the way. Your vacation is something precious and important to you and we want you to have the best experience possible.",
+  },
+  {
+    icon: Store,
+    title: "Plan Stress Free",
+    text: "Our goal is to make your vacation stress free and seamless as we provide you with excellent customer service. We are here to listen to your needs and wants as we make your dreams come true. Your input is vital to making this process smooth.",
+  },
+  {
+    icon: Users,
+    title: "Trust Us",
+    text: "With our combined 36 years of experience in the travel industry, you can put your trust and faith in our abilities to find you the best price possible. We will do the research so you don't have to!",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Travel Insurance",
+    text: "Purchase travel insurance for peace of mind. Get a refund on your trip if you cancel for a covered reason. Also helps with lost/delayed luggage and provides medical coverage. Ask an agent for full details.",
+  },
+];
+---
+
+<section id="philosophy" class="bg-base-200 py-16 md:py-24">
+  <div class="page-width">
+    <SectionHeading highlight="Our" text="Philosophy" />
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      {
+        values.map(({ icon: Icon, title, text }) => (
+          <article class="card bg-base-100">
+            <div class="card-body gap-3 md:p-8">
+              <h3 class="flex items-center gap-3 text-xl font-semibold">
+                <Icon size={24} class="shrink-0 text-primary" aria-hidden="true" />
+                {title}
+              </h3>
+              <p class="text-base leading-relaxed">{text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

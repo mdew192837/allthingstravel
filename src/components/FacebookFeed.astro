@@ -1,0 +1,34 @@
+---
+import { site } from "../data/site";
+import SectionHeading from "./SectionHeading.astro";
+---
+
+<section id="fb-posts" class="py-16 md:py-20">
+  <div class="page-width flex flex-col items-center gap-8 text-center">
+    <SectionHeading highlight="Our" text="Recent Posts" />
+    <div
+      class="fb-page w-full max-w-[500px]"
+      data-href={site.facebookUrl}
+      data-tabs="timeline"
+      data-width="500"
+      data-small-header="false"
+      data-adapt-container-width="true"
+      data-hide-cover="false"
+      data-show-facepile="true"
+    >
+      <!-- Shown if Facebook is blocked or slow to load. -->
+      <blockquote cite={site.facebookUrl} class="fb-xfbml-parse-ignore">
+        <a href={site.facebookUrl} class="link link-primary">{site.name}</a>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<div id="fb-root"></div>
+<script
+  is:inline
+  async
+  defer
+  crossorigin="anonymous"
+  src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v19.0&appId=167186697025029"
+></script>

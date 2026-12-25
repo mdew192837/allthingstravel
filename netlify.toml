@@ -1,0 +1,5 @@
+# These settings override the Build settings in the Netlify dashboard.
+# The Node.js version is set in .nvmrc.
+[build]
+  command = "npm run build"
+  publish = "dist"
