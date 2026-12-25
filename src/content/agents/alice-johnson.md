@@ -3,7 +3,7 @@ name: Alice Johnson
 photo: ./alice-johnson.jpg
 order: 1
 summary: >
-  With nearly 19 years of experience as a travel advisor, Alice has been
+  With 20 years of experience as a travel advisor, Alice has been
   helping clients create unforgettable vacations and will celebrate 10 years
   as the owner of her own agency in February 2027. She specializes in
   honeymoons, anniversaries, all-inclusive resorts, cruises, family vacations,
@@ -12,7 +12,7 @@ summary: >
   Academy, Briarcrest Christian School, and Bartlett High School.
 ---
 
-With nearly 19 years of experience as a travel advisor, Alice has been helping
+With 20 years of experience as a travel advisor, Alice has been helping
 clients create unforgettable vacations and will celebrate 10 years as the owner
 of her own agency in February 2027. She specializes in honeymoons,
 anniversaries, all-inclusive resorts, cruises, family vacations, and educational
