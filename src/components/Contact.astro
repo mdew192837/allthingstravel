@@ -1,0 +1,45 @@
+---
+import { Clock, MapPin, Phone } from "@lucide/astro";
+import { site } from "../data/site";
+import SectionHeading from "./SectionHeading.astro";
+---
+
+<section id="contact" class="bg-base-200 py-16 md:py-24">
+  <div class="page-width">
+    <SectionHeading highlight="Our" text="Contact Information" />
+    <div class="mt-10 grid overflow-hidden rounded-box bg-primary text-primary-content lg:grid-cols-2">
+      <div class="p-6 md:p-10">
+        <h3 class="text-2xl font-semibold">Questions? We're here to help.</h3>
+        <p class="mt-3">Click below to fill out our contact form. (Opens in new tab)</p>
+        <a
+          href={site.contactFormUrl}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-lg mt-6 border-0 bg-white text-primary hover:bg-base-200"
+        >
+          Contact Form
+        </a>
+        <ul class="mt-10 space-y-4">
+          <li class="flex gap-3">
+            <Phone size={20} class="mt-0.5 shrink-0" aria-hidden="true" />
+            <a href={site.phoneLink} class="link">{site.phone}</a>
+          </li>
+          <li class="flex gap-3">
+            <MapPin size={20} class="mt-0.5 shrink-0" aria-hidden="true" />
+            <address class="not-italic">{site.address}</address>
+          </li>
+          <li class="flex gap-3">
+            <Clock size={20} class="mt-0.5 shrink-0" aria-hidden="true" />
+            {site.hours}
+          </li>
+        </ul>
+      </div>
+      <iframe
+        src={site.mapUrl}
+        title={`Map to ${site.name}`}
+        loading="lazy"
+        allowfullscreen
+        class="h-80 w-full border-0 lg:h-full"></iframe>
+    </div>
+  </div>
+</section>
