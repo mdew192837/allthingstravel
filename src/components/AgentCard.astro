@@ -1,0 +1,74 @@
+---
+// One team member: a card plus the pop-up with their full bio.
+import { X } from "@lucide/astro";
+import { Image } from "astro:assets";
+import { render, type CollectionEntry } from "astro:content";
+
+interface Props {
+  agent: CollectionEntry<"agents">;
+}
+
+const { agent } = Astro.props;
+const { name, photo, summary } = agent.data;
+const { Content } = await render(agent);
+const bioId = `${agent.id}-bio`;
+---
+
+<article class="card border border-base-300 bg-base-100">
+  <div class="card-body gap-4 md:p-7">
+    <Image
+      src={photo}
+      alt={name}
+      width={256}
+      height={256}
+      fit="cover"
+      class="size-32 rounded-full object-cover"
+    />
+    <h3 class="text-xl font-semibold">{name}</h3>
+    <p class="text-base leading-relaxed">{summary}</p>
+    <button
+      type="button"
+      class="btn btn-outline btn-primary mt-2 self-start"
+      aria-label={`More Information about ${name}`}
+      data-open-dialog={bioId}
+    >
+      More Information
+    </button>
+  </div>
+</article>
+
+<dialog id={bioId} class="modal modal-bottom sm:modal-middle" aria-labelledby={`${bioId}-title`}>
+  <div class="modal-box max-w-2xl p-6 md:p-8">
+    <form method="dialog">
+      <button class="btn btn-circle btn-ghost absolute top-3 right-3" aria-label="Close">
+        <X size={20} aria-hidden="true" />
+      </button>
+    </form>
+    <div class="flex items-center gap-4 pr-10">
+      <Image
+        src={photo}
+        alt=""
+        width={256}
+        height={256}
+        fit="cover"
+        class="size-20 rounded-full object-cover"
+      />
+      <h3 id={`${bioId}-title`} class="text-2xl font-semibold">{name}</h3>
+    </div>
+    <div class="mt-6 space-y-4 leading-relaxed">
+      <Content />
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop">
+    <button tabindex="-1">Close</button>
+  </form>
+</dialog>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-open-dialog]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const dialog = document.getElementById(button.dataset.openDialog!);
+      if (dialog instanceof HTMLDialogElement) dialog.showModal();
+    });
+  });
+</script>

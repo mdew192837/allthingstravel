@@ -1,0 +1,26 @@
+---
+import Contact from "../components/Contact.astro";
+import FacebookFeed from "../components/FacebookFeed.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Philosophy from "../components/Philosophy.astro";
+import Places from "../components/Places.astro";
+import Resources from "../components/Resources.astro";
+import Team from "../components/Team.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Philosophy />
+    <Team />
+    <Places />
+    <Resources />
+    <Contact />
+    <FacebookFeed />
+  </main>
+  <Footer />
+</BaseLayout>

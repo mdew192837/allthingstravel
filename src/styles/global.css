@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: false;
+}
+
+/* Site colors and shapes. Change the blue everywhere by editing --color-primary. */
+@plugin "daisyui/theme" {
+  name: "allthingstravel";
+  default: true;
+  color-scheme: light;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #f3f8fb;
+  --color-base-300: #dbe7ee;
+  --color-base-content: #17303f;
+  --color-primary: #0277bd;
+  --color-primary-content: #ffffff;
+  --color-secondary: #01579b;
+  --color-secondary-content: #ffffff;
+  --color-accent: #f2c879;
+  --color-accent-content: #17303f;
+  --color-neutral: #0b3650;
+  --color-neutral-content: #ffffff;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.875rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.275rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Shared width and side margins for every section. */
+@utility page-width {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}

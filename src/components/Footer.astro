@@ -1,0 +1,13 @@
+---
+import { site } from "../data/site";
+
+// Updates each time the site is built.
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-neutral text-neutral-content">
+  <div class="page-width flex flex-col gap-2 py-8 md:flex-row md:justify-between">
+    <p>{site.name} &copy; {year}</p>
+    <p>{site.address}</p>
+  </div>
+</footer>

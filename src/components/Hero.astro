@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import beach from "../assets/hero-beach.jpg";
+import logo from "../assets/logo.jpg";
+import { site } from "../data/site";
+---
+
+<section class="relative isolate flex min-h-[32rem] items-end overflow-hidden bg-neutral md:min-h-[38rem]">
+  <Image
+    src={beach}
+    alt=""
+    width={1920}
+    widths={[750, 1080, 1920]}
+    sizes="(max-width: 768px) 1100px, 100vw"
+    loading="eager"
+    fetchpriority="high"
+    class="absolute inset-0 -z-20 size-full object-cover object-bottom"
+  />
+  <div class="absolute inset-0 -z-10 bg-linear-to-t from-neutral/90 via-neutral/45 to-transparent"></div>
+
+  <div class="page-width pt-24 pb-12 text-white md:pb-16">
+    <Image
+      src={logo}
+      alt={site.name}
+      width={250}
+      loading="eager"
+      class="mb-6 h-28 w-26 rounded-box object-cover object-left md:h-36 md:w-33"
+    />
+    <h1 class="max-w-3xl text-4xl leading-tight font-bold tracking-tight text-balance md:text-6xl">
+      {site.tagline}
+    </h1>
+    <a
+      href={site.contactFormUrl}
+      target="_blank"
+      rel="noopener"
+      class="btn btn-primary btn-lg mt-8"
+    >
+      Plan your trip
+    </a>
+  </div>
+</section>

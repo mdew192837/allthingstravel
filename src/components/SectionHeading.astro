@@ -1,0 +1,13 @@
+---
+// Two-tone section title: the first part is blue, the rest is dark.
+interface Props {
+  highlight: string;
+  text: string;
+}
+
+const { highlight, text } = Astro.props;
+---
+
+<h2 class="text-3xl font-bold tracking-tight md:text-4xl">
+  <span class="text-primary">{highlight}</span>{" "}{text}
+</h2>

@@ -1,0 +1,86 @@
+---
+import { ExternalLink, X } from "@lucide/astro";
+import { getImage, Image } from "astro:assets";
+import { places } from "../data/places";
+import SectionHeading from "./SectionHeading.astro";
+
+// Prepare a larger version of each photo for the full-screen view.
+const items = await Promise.all(
+  places.map(async (place) => ({
+    ...place,
+    large: await getImage({
+      src: place.photo,
+      width: Math.min(place.photo.width, 1600),
+    }),
+  })),
+);
+---
+
+<section id="places" class="bg-base-200 py-16 md:py-24">
+  <div class="page-width">
+    <SectionHeading highlight="Our" text="Favorite Places" />
+    <ul class="mt-10 grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3">
+      {
+        items.map(({ name, photo, href, large }) => (
+          <li>
+            <a
+              href={href ?? large.src}
+              target="_blank"
+              rel="noopener"
+              data-photo={href ? undefined : name}
+              class="group relative block aspect-4/3 overflow-hidden rounded-box bg-neutral focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
+              <Image
+                src={photo}
+                alt=""
+                width={Math.min(photo.width, 800)}
+                widths={[400, 800].filter((width) => width <= photo.width)}
+                sizes="(min-width: 1024px) 380px, 50vw"
+                class="size-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+              />
+              <span class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-linear-to-t from-neutral/90 to-transparent px-3 pt-12 pb-3 text-sm font-semibold text-white md:px-5 md:pb-4 md:text-lg">
+                {name}
+                {href && <ExternalLink size={18} class="mb-1 shrink-0" aria-hidden="true" />}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<dialog id="photo-viewer" class="modal" aria-label="Photo">
+  <div class="modal-box w-auto max-w-[min(92vw,80rem)] bg-neutral p-0 text-white">
+    <img alt="" class="max-h-[80vh] w-auto max-w-full" />
+    <div class="flex items-center justify-between py-2 pr-2 pl-5">
+      <p class="font-semibold"></p>
+      <form method="dialog">
+        <button class="btn btn-circle btn-ghost text-white hover:bg-white/15" aria-label="Close">
+          <X size={20} aria-hidden="true" />
+        </button>
+      </form>
+    </div>
+  </div>
+  <form method="dialog" class="modal-backdrop">
+    <button tabindex="-1">Close</button>
+  </form>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>("#photo-viewer")!;
+  const viewerImage = viewer.querySelector("img")!;
+  const viewerCaption = viewer.querySelector("p")!;
+
+  document.querySelectorAll<HTMLAnchorElement>("[data-photo]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      // Let Ctrl/Cmd-click open the photo in a new tab as usual.
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      viewerImage.src = link.href;
+      viewerImage.alt = link.dataset.photo!;
+      viewerCaption.textContent = link.dataset.photo!;
+      viewer.showModal();
+    });
+  });
+</script>

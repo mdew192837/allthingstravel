@@ -1,0 +1,19 @@
+---
+import { getCollection } from "astro:content";
+import AgentCard from "./AgentCard.astro";
+import SectionHeading from "./SectionHeading.astro";
+
+// Agents come from the files in src/content/agents/.
+const agents = (await getCollection("agents")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<section id="team" class="py-16 md:py-24">
+  <div class="page-width">
+    <SectionHeading highlight="Our" text="Team" />
+    <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {agents.map((agent) => <AgentCard agent={agent} />)}
+    </div>
+  </div>
+</section>
